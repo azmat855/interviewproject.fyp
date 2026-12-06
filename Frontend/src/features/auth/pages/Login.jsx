@@ -1,6 +1,6 @@
 import React,{useRef,useState} from 'react'
 import { useNavigate, Link, useLocation } from 'react-router'
-import { Eye, EyeOff, LockKeyhole, Mail } from 'lucide-react'
+import { Eye, EyeOff, LockKeyhole, Mail, LogIn } from 'lucide-react'
 import { GoogleAuthProvider, signInWithPopup, signOut } from "firebase/auth"
 import { firebaseAuth } from "../../../firebase"
 import ErrorNotice from "../../../components/ErrorNotice"
@@ -89,9 +89,16 @@ const Login = () => {
 
 
     return (
-        <main>
-            <div className="form-container">
-                <h1>Login</h1>
+        <main className="login-page">
+            <div className="form-container login-card">
+                <header className="login-page-header">
+                    <div className="login-title-block">
+                        <h1>Login</h1>
+                        <div className="login-icon" aria-label="Login">
+                            <LogIn size={20} strokeWidth={2.2} aria-hidden="true" />
+                        </div>
+                    </div>
+                </header>
                 <ErrorNotice variant="success" title="Account created" message={successMessage} />
                 <ErrorNotice message={errorMessage} title="Sign-in issue" onDismiss={() => setErrorMessage("")} />
                 <form onSubmit={handleSubmit}>
