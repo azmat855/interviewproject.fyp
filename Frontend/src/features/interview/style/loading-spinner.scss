@@ -1,0 +1,27 @@
+.app-spinner {
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    flex: 0 0 auto;
+    border: 3px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    color: var(--accent, #f43f5e);
+    animation: app-spinner-rotate 0.8s linear infinite;
+
+    &--small {
+        width: 17px;
+        height: 17px;
+        border-width: 2px;
+    }
+
+    &--large {
+        width: 58px;
+        height: 58px;
+        border-width: 4px;
+    }
+}
+
+@keyframes app-spinner-rotate {
+    to { transform: rotate(360deg); }
+}

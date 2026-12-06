@@ -1,0 +1,204 @@
+.error-notice {
+    --error-surface: #fde9e7;
+    --error-border: #e7aaa5;
+    --error-accent: #b42318;
+    --error-ink: #4b1815;
+    --error-icon-surface: #f8cfcb;
+
+    width: 100%;
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr) 28px;
+    align-items: center;
+    gap: 11px;
+    margin: 12px 0;
+    padding: 12px 13px;
+    border: 1px solid var(--error-border);
+    border-left: 3px solid var(--error-accent);
+    border-radius: 8px;
+    background: var(--error-surface);
+    color: var(--error-ink);
+    text-align: left;
+    box-shadow: 0 5px 16px rgba(89, 34, 29, 0.08);
+    animation: error-notice-enter 180ms ease-out both;
+
+    &__icon {
+        width: 32px;
+        height: 32px;
+        display: grid;
+        place-items: center;
+        border: 1px solid rgba(173, 65, 58, 0.16);
+        border-radius: 9px;
+        background: var(--error-icon-surface);
+        color: var(--error-accent);
+    }
+
+    &__content {
+        min-width: 0;
+    }
+
+    &__title,
+    &__message {
+        margin: 0;
+        color: inherit;
+        text-align: left;
+        overflow-wrap: anywhere;
+    }
+
+    &__title {
+        font-size: 0.86rem;
+        font-weight: 750;
+        line-height: 1.4;
+    }
+
+    &__message {
+        margin-top: 3px;
+        font-size: 0.84rem;
+        font-weight: 450;
+        line-height: 1.5;
+        opacity: 0.9;
+    }
+
+    &__dismiss {
+        width: 28px;
+        height: 28px;
+        display: grid;
+        place-items: center;
+        border: 0;
+        border-radius: 6px;
+        background: transparent;
+        color: var(--error-accent);
+        cursor: pointer;
+
+        &:hover {
+            background: var(--error-icon-surface);
+        }
+
+        &:focus-visible {
+            outline: 2px solid currentColor;
+            outline-offset: 2px;
+        }
+    }
+}
+
+.error-notice--success {
+    --error-surface: #eaf5ed;
+    --error-border: #b7d8c0;
+    --error-accent: #247346;
+    --error-ink: #173c28;
+    --error-icon-surface: #d7ecdd;
+}
+
+.error-notice--info {
+    --error-surface: #eaf3f9;
+    --error-border: #b8d3e5;
+    --error-accent: #28678d;
+    --error-ink: #18384c;
+    --error-icon-surface: #d9eaf4;
+}
+
+.error-notice--warning {
+    --error-surface: #fff3dc;
+    --error-border: #e8cf9b;
+    --error-accent: #8d5d08;
+    --error-ink: #4b350c;
+    --error-icon-surface: #f5e5bd;
+}
+
+body[data-theme='dark'] .error-notice {
+    --error-surface: #3a2021;
+    --error-border: #824746;
+    --error-accent: #ff938b;
+    --error-ink: #fff0ee;
+    --error-icon-surface: #593031;
+
+    box-shadow: 0 7px 20px rgba(0, 0, 0, 0.2);
+}
+
+body[data-theme='dark'] .error-notice--success {
+    --error-surface: #1d3325;
+    --error-border: #43664c;
+    --error-accent: #93d6a5;
+    --error-ink: #e6f5e9;
+    --error-icon-surface: #2a4a34;
+}
+
+body[data-theme='dark'] .error-notice--info {
+    --error-surface: #1e303d;
+    --error-border: #405d70;
+    --error-accent: #8dc8e9;
+    --error-ink: #e7f3fa;
+    --error-icon-surface: #2a4556;
+}
+
+body[data-theme='dark'] .error-notice--warning {
+    --error-surface: #392e1c;
+    --error-border: #75603b;
+    --error-accent: #f0c66f;
+    --error-ink: #fff4dc;
+    --error-icon-surface: #514124;
+}
+
+@keyframes error-notice-enter {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 480px) {
+    .error-notice {
+        grid-template-columns: 30px minmax(0, 1fr) 26px;
+        gap: 9px;
+        padding: 10px;
+
+        &__icon {
+            width: 29px;
+            height: 29px;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .error-notice {
+        animation: none;
+    }
+}
+
+.app-error-screen {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: var(--bg-page, #f4f7fb);
+    color: var(--text-primary, #1a2333);
+
+    &__panel {
+        width: min(520px, 100%);
+        padding: clamp(24px, 5vw, 40px);
+        border: 1px solid var(--border-color, #dfe6f1);
+        border-radius: 12px;
+        background: var(--bg-card, #fff);
+        box-shadow: 0 20px 54px rgba(26, 35, 51, 0.12);
+    }
+
+    &__eyebrow {
+        margin: 0 0 10px;
+        color: #a03b36;
+        font-size: 0.72rem;
+        font-weight: 800;
+    }
+
+    h1 {
+        margin: 0;
+        font-size: 1.6rem;
+        line-height: 1.25;
+    }
+
+    .button {
+        margin-top: 8px;
+    }
+}
+
+body[data-theme='dark'] .app-error-screen {
+    &__eyebrow {
+        color: #ff958e;
+    }
+}

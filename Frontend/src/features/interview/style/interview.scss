@@ -1,0 +1,1024 @@
+// ── Shared Variables (mirrors global theme) ────────────────────────────────
+$bg-page: var(--bg-page);
+$bg-card: var(--bg-card);
+$bg-panel: var(--bg-panel);
+$bg-input: var(--bg-input);
+$border-color: var(--border-color);
+$border-strong: var(--border-strong);
+$text-primary: var(--text-primary);
+$text-muted: var(--text-muted);
+$text-soft: var(--text-soft);
+$accent: var(--accent);
+$accent-soft: var(--accent-soft);
+$accent-soft-strong: var(--accent-soft-strong);
+$font-stack: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+// severity palette
+$severity-high: #ff4d4d;
+$severity-medium: #f5a623;
+$severity-low: #3fb950;
+
+*::-webkit-scrollbar {
+    display: none;
+}
+
+.interview-loading {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: $bg-page;
+
+    &__spinner {
+        width: 3rem;
+        aspect-ratio: 1;
+        border: 4px solid $border-color;
+        border-top-color: $accent;
+        border-radius: 50%;
+        animation: interview-spin 0.8s linear infinite;
+    }
+}
+
+@keyframes interview-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+// ── Page Shell ────────────────────────────────────────────────────────────────
+.interview-page {
+    width: 100%;
+    min-height: 100vh;
+    background-color: $bg-page;
+    color: $text-primary;
+    font-family: $font-stack;
+    display: flex;
+    align-items: stretch;
+    padding: 1.5rem;
+    box-sizing: border-box;
+}
+
+// ── 3-Column Layout ───────────────────────────────────────────────────────────
+.interview-layout {
+    display: flex;
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    background-color: $bg-card;
+    border: 1px solid $border-color;
+    border-radius: 1rem;
+    justify-content: space-between;
+    overflow: hidden;
+}
+
+.interview-divider {
+    width: 1px;
+    background-color: $border-color;
+    flex-shrink: 0;
+}
+
+// ── Left Nav ─────────────────────────────────────────────────────────────────
+.interview-nav {
+    width: 220px;
+    flex-shrink: 0;
+    padding: 1.75rem 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.25rem;
+
+
+
+
+    &__label {
+        font-size: 0.7rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: $text-muted;
+        padding: 0 0.75rem;
+        margin-bottom: 0.5rem;
+    }
+
+    &__item {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        width: 100%;
+        padding: 0.65rem 0.75rem;
+        background: none;
+        border: none;
+        border-radius: 0.5rem;
+        color: $text-muted;
+        font-family: $font-stack;
+        font-size: 0.875rem;
+        cursor: pointer;
+        text-align: left;
+        transition: background-color 0.15s, color 0.15s;
+        white-space: nowrap;
+
+        &:hover {
+            background-color: $bg-panel;
+            color: $text-primary;
+        }
+
+        &--active {
+            background-color: rgba($accent, 0.1);
+            color: $accent;
+
+            .interview-nav__icon svg {
+                stroke: $accent;
+            }
+        }
+    }
+
+    &__icon {
+        display: flex;
+        align-items: center;
+        flex-shrink: 0;
+    }
+
+    &__actions {
+        display: flex;
+        flex-direction: column;
+        gap: 0.65rem;
+
+        > .button {
+            width: 100%;
+        }
+    }
+}
+
+// ── Center Content ────────────────────────────────────────────────────────────
+.interview-content {
+    flex: 1;
+    padding: 1.75rem 2rem;
+    overflow-y: auto;
+    min-height: initial;
+    max-height: calc(100vh - 3rem);
+    padding-bottom: 5rem;
+    align-items: flex-start;
+
+
+
+
+
+
+
+
+    section {
+        min-height: 100%;
+    }
+}
+
+.content-header {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid $border-color;
+
+    h2 {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: $text-primary;
+        margin: 0;
+    }
+
+    &__count {
+        font-size: 0.8rem;
+        color: $text-muted;
+        background-color: $bg-panel;
+        padding: 0.15rem 0.6rem;
+        border-radius: 2rem;
+        border: 1px solid $border-color;
+    }
+}
+
+// ── Question Cards ────────────────────────────────────────────────────────────
+.q-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.q-card {
+    background-color: $bg-panel;
+    border: 1px solid $border-color;
+    border-radius: 0.6rem;
+    overflow: hidden;
+    transition: border-color 0.2s;
+
+    &:hover {
+        border-color: $border-strong;
+    }
+
+    &__header {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.75rem;
+        padding: 0.9rem 1rem;
+        cursor: pointer;
+        user-select: none;
+    }
+
+    &__index {
+        flex-shrink: 0;
+        font-size: 0.7rem;
+        font-weight: 700;
+        color: $accent;
+        background-color: $accent-soft;
+        border: 1px solid $accent-soft-strong;
+        border-radius: 0.3rem;
+        padding: 0.15rem 0.4rem;
+        margin-top: 2px;
+    }
+
+    &__question {
+        flex: 1;
+        margin: 0;
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: $text-primary;
+        line-height: 1.5;
+    }
+
+    &__chevron {
+        flex-shrink: 0;
+        color: $text-muted;
+        transition: transform 0.2s;
+        margin-top: 2px;
+
+        &--open {
+            transform: rotate(180deg);
+            color: $accent;
+        }
+    }
+
+    &__body {
+        padding: 0 1rem 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        border-top: 1px solid $border-color;
+        padding-top: 0.75rem;
+    }
+
+    &__section {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+
+        p {
+            margin: 0;
+            font-size: 0.835rem;
+            color: $text-soft;
+            line-height: 1.6;
+        }
+    }
+
+    &__tag {
+        font-size: 0.68rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        padding: 0.15rem 0.5rem;
+        border-radius: 0.25rem;
+        width: fit-content;
+
+        &--intention {
+            color: #a78bfa;
+            background-color: rgba(#a78bfa, 0.1);
+            border: 1px solid rgba(#a78bfa, 0.2);
+        }
+
+        &--answer {
+            color: #3fb950;
+            background-color: rgba(#3fb950, 0.1);
+            border: 1px solid rgba(#3fb950, 0.2);
+        }
+    }
+}
+
+// ── Road Map ──────────────────────────────────────────────────────────────────
+
+    .roadmap-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+}
+
+.roadmap-day {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.75rem 0 0.75rem 3.5rem;
+    position: relative;
+
+    // dot on timeline
+    &::before {
+        content: '';
+        position: absolute;
+        left: 21px;
+        top: 1.05rem;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background-color: $bg-card;
+        border: 2px solid $accent;
+        z-index: 1;
+    }
+
+    // Connect each node to the next node's center.
+    &::after {
+        content: '';
+        position: absolute;
+        left: 28px;
+        top: calc(1.05rem + 7px);
+        bottom: -1.4875rem;
+        width: 2px;
+        background-color: $accent;
+        border-radius: 1px;
+    }
+
+    &:last-child::after {
+        display: none;
+    }
+
+    &__header {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+    }
+
+    &__badge {
+        font-size: 0.7rem;
+        font-weight: 700;
+        color: $accent;
+        background-color: rgba($accent, 0.1);
+        border: 1px solid rgba($accent, 0.25);
+        padding: 0.1rem 0.5rem;
+        border-radius: 2rem;
+    }
+
+    &__focus {
+        margin: 0;
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: $text-primary;
+    }
+
+    &__tasks {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+
+        li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            font-size: 0.845rem;
+            color: $text-soft;
+            line-height: 1.5;
+        }
+    }
+
+    &__bullet {
+        flex-shrink: 0;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background-color: $text-muted;
+        margin-top: 8px;
+    }
+}
+
+// ── Right Sidebar ─────────────────────────────────────────────────────────────
+.interview-sidebar {
+    width: 240px;
+    flex-shrink: 0;
+    padding: 1.75rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.sidebar-divider {
+    height: 1px;
+    background-color: $border-color;
+}
+
+// Match Score
+.match-score {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+
+    &__label {
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: $text-muted;
+        margin: 0;
+        align-self: flex-start;
+    }
+
+    &__ring {
+        width: 90px;
+        height: 90px;
+        border-radius: 50%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        border: 4px solid;
+
+        &.score--high {
+            border-color: $severity-low;
+        }
+
+        &.score--mid {
+            border-color: $severity-medium;
+        }
+
+        &.score--low {
+            border-color: $severity-high;
+        }
+    }
+
+    &__value {
+        font-size: 1.6rem;
+        font-weight: 800;
+        color: $text-primary;
+        line-height: 1;
+    }
+
+    &__pct {
+        font-size: 0.75rem;
+        color: $text-muted;
+        margin-top: -2px;
+    }
+
+    &__sub {
+        margin: 0;
+        font-size: 0.75rem;
+        color: $severity-low;
+        text-align: center;
+    }
+}
+
+// Skill Gaps
+.skill-gaps {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+
+    &__label {
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: $text-muted;
+        margin: 0;
+    }
+
+    &__list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+}
+
+.skill-tag {
+    font-size: 0.775rem;
+    font-weight: 500;
+    padding: 0.3rem 0.7rem;
+    border-radius: 0.4rem;
+    border: 1px solid;
+    cursor: default;
+
+    &--high {
+        color: $severity-high;
+        background-color: rgba($severity-high, 0.1);
+        border-color: rgba($severity-high, 0.25);
+    }
+
+    &--medium {
+        color: $severity-medium;
+        background-color: rgba($severity-medium, 0.1);
+        border-color: rgba($severity-medium, 0.25);
+    }
+
+    &--low {
+        color: $severity-low;
+        background-color: rgba($severity-low, 0.1);
+        border-color: rgba($severity-low, 0.25);
+    }
+}
+
+.live-interview-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-height: 580px;
+    background: linear-gradient(180deg, rgba($accent, 0.04), transparent);
+    border: 1px solid $border-color;
+    border-radius: 1rem;
+    padding: 1.25rem;
+
+    &__header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 1rem;
+        border-bottom: 1px solid $border-color;
+        padding-bottom: 0.8rem;
+    }
+
+    &__title-group {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.75rem;
+
+        h2 {
+            margin: 0;
+            font-size: 1.2rem;
+        }
+
+        p {
+            margin: 0.2rem 0 0;
+            color: $text-muted;
+            font-size: 0.8rem;
+        }
+    }
+
+    &__icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.2rem;
+        height: 2.2rem;
+        border-radius: 0.7rem;
+        background: rgba($accent, 0.12);
+        color: $accent;
+    }
+
+    &__close {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.1rem;
+        height: 2.1rem;
+        border: 1px solid $border-color;
+        background: $bg-panel;
+        color: $text-primary;
+        border-radius: 0.65rem;
+        cursor: pointer;
+    }
+
+    &__controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+    }
+
+    &__button {
+        border: 1px solid $border-color;
+        background: $bg-panel;
+        color: $text-primary;
+        padding: 0.65rem 0.9rem;
+        border-radius: 0.7rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        cursor: pointer;
+        font-weight: 600;
+
+        &--muted {
+            border-color: rgba($severity-medium, 0.4);
+            color: $severity-medium;
+        }
+
+        &--danger {
+            border-color: rgba($severity-high, 0.4);
+            color: $severity-high;
+        }
+    }
+
+    &__error {
+        background: rgba($severity-high, 0.08);
+        border: 1px solid rgba($severity-high, 0.2);
+        color: $severity-high;
+        border-radius: 0.7rem;
+        padding: 0.75rem 0.9rem;
+        font-size: 0.85rem;
+    }
+
+    &__modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 20;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+        background: rgba(0, 0, 0, 0.55);
+    }
+
+    &__error-modal {
+        position: relative;
+        width: min(100%, 420px);
+        padding: 1.5rem;
+        border: 1px solid $border-strong;
+        border-radius: 0.85rem;
+        background: $bg-card;
+        box-shadow: 0 1.25rem 3rem rgba(0, 0, 0, 0.24);
+
+        h3 {
+            margin: 0 2rem 0.5rem 0;
+            color: $text-primary;
+            font-size: 1.05rem;
+        }
+
+        p {
+            margin: 0 0 1.25rem;
+            color: $text-muted;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+    }
+
+    &__modal-close {
+        position: absolute;
+        top: 0.75rem;
+        right: 0.75rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2rem;
+        height: 2rem;
+        border: 1px solid $border-color;
+        border-radius: 0.5rem;
+        background: $bg-panel;
+        color: $text-muted;
+        cursor: pointer;
+    }
+
+    &__retry-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        min-height: 2.6rem;
+        padding: 0 1rem;
+        border: 0;
+        border-radius: 0.55rem;
+        background: $accent;
+        color: white;
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+
+        &:disabled {
+            cursor: wait;
+            opacity: 0.65;
+        }
+    }
+
+    &__transcript {
+        display: flex;
+        flex-direction: column;
+        gap: 0.8rem;
+        border: 1px solid $border-color;
+        background: $bg-panel;
+        border-radius: 0.85rem;
+        overflow: hidden;
+    }
+
+    &__transcript-header,
+    &__chat-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.8rem 1rem;
+        border-bottom: 1px solid $border-color;
+        color: $text-primary;
+        font-size: 0.8rem;
+        font-weight: 600;
+    }
+
+    &__eyebrow {
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        font-size: 0.68rem;
+        color: $text-muted;
+        font-weight: 700;
+    }
+
+    &__live-indicator {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        color: $severity-low;
+        background: rgba($severity-low, 0.08);
+        border: 1px solid rgba($severity-low, 0.2);
+        padding: 0.2rem 0.5rem;
+        border-radius: 999px;
+    }
+
+    &__messages {
+        display: flex;
+        flex-direction: column;
+        gap: 0.7rem;
+        max-height: 260px;
+        overflow-y: auto;
+        padding: 0.8rem 1rem 1rem;
+    }
+
+    &__message {
+        display: flex;
+        flex-direction: column;
+        gap: 0.2rem;
+        padding: 0.55rem 0.7rem;
+        border-radius: 0.7rem;
+        max-width: 90%;
+
+        span {
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: $text-muted;
+        }
+
+        p {
+            margin: 0;
+            line-height: 1.5;
+            color: $text-primary;
+            font-size: 0.88rem;
+        }
+
+        &--ai {
+            background: rgba($accent, 0.06);
+            border: 1px solid rgba($accent, 0.18);
+            align-self: flex-start;
+        }
+
+        &--candidate {
+            background: rgba($severity-low, 0.08);
+            border: 1px solid rgba($severity-low, 0.2);
+            align-self: flex-end;
+        }
+
+        &--system {
+            background: rgba($severity-medium, 0.08);
+            border: 1px solid rgba($severity-medium, 0.2);
+            align-self: center;
+            max-width: 100%;
+        }
+    }
+
+    &__typing-dots {
+        display: flex;
+        align-items: center;
+        gap: 0.28rem;
+        min-height: 1.3rem;
+
+        i {
+            width: 0.42rem;
+            height: 0.42rem;
+            border-radius: 50%;
+            background: $text-muted;
+            animation: interview-typing 1s ease-in-out infinite;
+
+            &:nth-child(2) {
+                animation-delay: 0.15s;
+            }
+
+            &:nth-child(3) {
+                animation-delay: 0.3s;
+            }
+        }
+    }
+
+    &__chat {
+        border: 1px solid $border-color;
+        background: $bg-panel;
+        border-radius: 0.85rem;
+    }
+
+    &__chat-input-row {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        padding: 0.8rem 1rem 1rem;
+
+        input {
+            flex: 1;
+            border: 1px solid $border-color;
+            background: rgba($bg-input, 0.8);
+            border-radius: 0.7rem;
+            height: 2.6rem;
+            padding: 0 0.9rem;
+            color: $text-primary;
+            font: inherit;
+        }
+
+        button {
+            width: 2.6rem;
+            height: 2.6rem;
+            border-radius: 0.7rem;
+            border: none;
+            background: $accent;
+            color: white;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+    }
+
+    &__report {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        border: 1px solid $border-color;
+        background: $bg-panel;
+        border-radius: 0.9rem;
+        padding: 1rem;
+    }
+
+    &__report-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+
+        h3 {
+            margin: 0.2rem 0 0;
+            font-size: 1.15rem;
+        }
+    }
+
+    &__score {
+        display: flex;
+        align-items: baseline;
+        gap: 0.12rem;
+        background: rgba($accent, 0.1);
+        border: 1px solid rgba($accent, 0.2);
+        padding: 0.4rem 0.7rem;
+        border-radius: 999px;
+        color: $accent;
+        font-weight: 800;
+
+        span {
+            font-size: 1.25rem;
+        }
+
+        small {
+            font-size: 0.7rem;
+        }
+    }
+
+    &__report-card {
+        display: grid;
+        gap: 1rem;
+
+        p {
+            margin: 0.15rem 0 0;
+            line-height: 1.6;
+            color: $text-soft;
+        }
+
+        ul {
+            margin: 0.5rem 0 0;
+            padding-left: 1rem;
+            color: $text-soft;
+            display: grid;
+            gap: 0.35rem;
+        }
+    }
+
+    &__label {
+        margin: 0;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        color: $text-muted;
+        text-transform: uppercase;
+    }
+
+    &__status {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: $text-muted;
+        font-size: 0.8rem;
+        padding-top: 0.25rem;
+    }
+}
+
+@keyframes interview-typing {
+    0%, 60%, 100% {
+        transform: translateY(0);
+        opacity: 0.45;
+    }
+
+    30% {
+        transform: translateY(-0.25rem);
+        opacity: 1;
+    }
+}
+
+@media (max-width: 980px) {
+    .interview-page {
+        padding: 0.75rem;
+    }
+
+    .interview-layout {
+        flex-direction: column;
+    }
+
+    .interview-nav {
+        width: 100%;
+        padding: 1rem 0.75rem 0.75rem;
+        border-bottom: 1px solid $border-color;
+
+        .nav-content {
+            display: flex;
+            gap: 0.5rem;
+            overflow-x: auto;
+            padding-bottom: 0.25rem;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+
+            &::-webkit-scrollbar {
+                display: none;
+            }
+        }
+
+        &__item {
+            min-width: max-content;
+        }
+    }
+
+    .interview-divider {
+        width: 100%;
+        height: 1px;
+    }
+
+    .interview-content {
+        width: 100%;
+        max-height: none;
+        padding: 1rem 0.9rem 1.5rem;
+    }
+
+    .interview-sidebar {
+        width: 100%;
+        padding: 1rem 0.9rem 1.5rem;
+    }
+}
+
+@media (max-width: 560px) {
+    .interview-page {
+        padding: 0.5rem;
+    }
+
+    .interview-nav {
+        padding-top: 0.75rem;
+
+        &__label {
+            padding-left: 0.4rem;
+        }
+    }
+
+    .content-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.35rem;
+    }
+
+    .q-card__header {
+        align-items: center;
+    }
+
+    .q-card__question {
+        font-size: 0.82rem;
+    }
+
+    .roadmap-day {
+        padding-left: 2.6rem;
+    }
+
+    .match-score__ring {
+        width: 76px;
+        height: 76px;
+    }
+}
