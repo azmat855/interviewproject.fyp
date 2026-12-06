@@ -4,7 +4,7 @@ const { Server } = require("socket.io")
 const app = require("./src/app")
 const connectToDB = require("./src/config/database")
 const registerInterviewSocket = require("./src/sockets/interview.socket")
-const dns = require('dns')
+
 
 // Google ke public DNS servers set 
 const dns = require('dns');
