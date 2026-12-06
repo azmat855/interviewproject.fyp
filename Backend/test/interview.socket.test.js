@@ -111,7 +111,7 @@ test("persists the owner-scoped transcript and feedback before completing the so
             "AI: Question 1",
             "Candidate: I would validate the request with a schema."
         ],
-        matchScore: feedback.matchScore,
+        interviewScore: feedback.matchScore,
         summary: feedback.summary,
         strengths: feedback.strengths,
         areasForImprovement: feedback.areasForImprovement

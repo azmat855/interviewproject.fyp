@@ -276,10 +276,10 @@ ${transcript}`
                 $set: {
                     status: "Completed",
                     transcript: this.transcriptHistory,
-                    matchScore: feedback.matchScore,
                     summary: feedback.summary,
                     strengths: feedback.strengths,
-                    areasForImprovement: feedback.areasForImprovement
+                    areasForImprovement: feedback.areasForImprovement,
+                    interviewScore: feedback.matchScore
                 }
             },
             { returnDocument: "after", runValidators: true }

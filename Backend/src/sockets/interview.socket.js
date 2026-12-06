@@ -1,4 +1,3 @@
-
 const jwt = require("jsonwebtoken");
 const mongoose = require("mongoose");
 const interviewReportModel = require("../models/interviewReport.model");
@@ -182,7 +181,7 @@ async function finishInterview(socket, session) {
                 $set: {
                     status: "Completed",
                     transcript,
-                    matchScore: feedback.matchScore,
+                    interviewScore: feedback.matchScore,
                     summary: feedback.summary,
                     strengths: feedback.strengths,
                     areasForImprovement: feedback.areasForImprovement

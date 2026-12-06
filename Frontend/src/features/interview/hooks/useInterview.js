@@ -84,6 +84,28 @@ export const useInterview = () => {
         window.setTimeout(() => window.URL.revokeObjectURL(url), 1000)
     }
 
+    const updateReportFromMockFeedback = (feedback) => {
+        if (!feedback) return
+
+        const normalizedScore = Math.max(0, Math.min(100, Number(feedback.matchScore ?? feedback.score ?? 0)))
+
+        setReport((current) => current ? {
+            ...current,
+            matchScore: current.matchScore,
+            interviewScore: Number.isFinite(normalizedScore) ? normalizedScore : 0,
+            summary: feedback.summary ?? current.summary,
+            strengths: feedback.strengths ?? current.strengths,
+            areasForImprovement: feedback.areasForImprovement ?? current.areasForImprovement,
+            status: "Completed",
+        } : current)
+
+        setReports((currentReports) => currentReports.map((item) =>
+            String(item._id) === String(interviewId)
+                ? { ...item, interviewScore: Number.isFinite(normalizedScore) ? normalizedScore : 0, status: "Completed" }
+                : item
+        ))
+    }
+
     const loadCurrentInterview = useEffectEvent((currentInterviewId) => {
         if (currentInterviewId) {
             getReportById(currentInterviewId)
@@ -97,6 +119,6 @@ export const useInterview = () => {
         return () => window.clearTimeout(timer)
     }, [ interviewId ])
 
-    return { loading, report, reports, error, clearError: () => setError(""), generateReport, getReportById, getReports, getResumePdf }
+    return { loading, report, reports, error, clearError: () => setError(""), generateReport, getReportById, getReports, getResumePdf, updateReportFromMockFeedback }
 
 }

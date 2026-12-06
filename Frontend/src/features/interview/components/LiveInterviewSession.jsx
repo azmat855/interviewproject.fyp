@@ -65,7 +65,7 @@ const normalizeFeedback = (feedback) => {
   }
 }
 
-const LiveInterviewSession = ({ interviewReportId, report, onClose }) => {
+const LiveInterviewSession = ({ interviewReportId, report, onClose, onFeedback }) => {
   const { token } = useAuth()
   const socketRef = useRef(null)
   const [isInterviewEnded, setIsInterviewEnded] = useState(false)
@@ -138,13 +138,17 @@ const LiveInterviewSession = ({ interviewReportId, report, onClose }) => {
       appendMessage('System', message || 'Generating your assessment...')
     })
 
-    socket.on('interview-ended', ({ feedback: serverFeedback }) => {
-      setIsProcessing(false)
-      setIsInterviewEnded(true)
-      const nextFeedback = normalizeFeedback(serverFeedback ?? report)
-      setFeedback(nextFeedback)
-      setStatusText('Interview complete. Review your evaluation report below.')
-      appendMessage('System', 'The mock interview has ended. Your evaluation is ready.')
+    socket.on('interview-ended', ({ feedback: result } = {}) => {
+      const score = Number(result?.matchScore ?? result?.score ?? 0)
+      const normalizedResult = result ? {
+        ...result,
+        matchScore: Number.isFinite(score) ? Math.max(0, Math.min(100, score)) : 0
+      } : null
+      setFeedback(normalizedResult)
+      setCanRetry(false)
+      setStatus("Completed")
+      setWaiting(false)
+      if (normalizedResult) onFeedback?.(normalizedResult)
     })
 
     socket.on('error', ({ message }) => {
@@ -357,7 +361,7 @@ import "../style/live-interview.scss"
 
 const SOCKET_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:3000"
 
-const LiveInterviewSession = ({ interviewReportId, onClose }) => {
+const LiveInterviewSession = ({ interviewReportId, onClose, onFeedback }) => {
     const socketRef = useRef(null)
     const transcriptEndRef = useRef(null)
     const [messages, setMessages] = useState([])
@@ -433,10 +437,16 @@ const LiveInterviewSession = ({ interviewReportId, onClose }) => {
                     setWaiting(true)
                 })
                 socket.on("interview-ended", ({ feedback: result } = {}) => {
-                    setFeedback(result || null)
+                    const score = Number(result?.matchScore ?? result?.score ?? 0)
+                    const normalizedResult = result ? {
+                        ...result,
+                        matchScore: Number.isFinite(score) ? Math.max(0, Math.min(100, score)) : 0
+                    } : null
+                    setFeedback(normalizedResult)
                     setCanRetry(false)
                     setStatus("Completed")
                     setWaiting(false)
+                    if (normalizedResult) onFeedback?.(normalizedResult)
                 })
 
                 const handleSocketError = (payload) => {

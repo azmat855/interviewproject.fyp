@@ -81,6 +81,10 @@ const Interview = () => {
         }
     }
 
+    const displayedScore = report?.matchScore ?? 0
+    const scoreColor =
+        displayedScore >= 80 ? 'score--high' :
+            displayedScore >= 60 ? 'score--mid' : 'score--low'
 
     if (loading) {
         return (
@@ -103,10 +107,6 @@ const Interview = () => {
             </main>
         )
     }
-
-    const scoreColor =
-        report.matchScore >= 80 ? 'score--high' :
-            report.matchScore >= 60 ? 'score--mid' : 'score--low'
 
     return (
         <div className='interview-page'>
@@ -214,12 +214,14 @@ const Interview = () => {
 
                     {/* Match Score */}
                     <div className='match-score'>
-                        <p className='match-score__label'>Match Score</p>
+                        <p className='match-score__label'>{'Match Score'}</p>
                         <div className={`match-score__ring ${scoreColor}`}>
-                            <span className='match-score__value'>{report.matchScore}</span>
+                            <span className='match-score__value'>{displayedScore}</span>
                             <span className='match-score__pct'>%</span>
                         </div>
-                        <p className='match-score__sub'>Strong match for this role</p>
+                        <p className='match-score__sub'>
+                            {displayedScore >= 80 ? 'Strong match for this role' : displayedScore >= 60 ? 'Good match for this role' : 'Needs improvement for this role'}
+                        </p>
                     </div>
 
                     <div className='sidebar-divider' />
@@ -228,7 +230,7 @@ const Interview = () => {
                     <div className='skill-gaps'>
                         <p className='skill-gaps__label'>Skill Gaps</p>
                         <div className='skill-gaps__list'>
-                            {report.skillGaps.map((gap, i) => (
+                            {(report.skillGaps || []).map((gap, i) => (
                                 <span key={i} className={`skill-tag skill-tag--${gap.severity}`}>
                                     {gap.skill}
                                 </span>
