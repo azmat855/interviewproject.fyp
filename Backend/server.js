@@ -16,11 +16,27 @@ connectToDB()
 // HTTP server create karein Express app ke sath
 const server = http.createServer(app)
 
+const getAllowedOrigins = () => {
+    const raw = [process.env.FRONTEND_URL, process.env.ALLOWED_ORIGINS]
+        .filter(Boolean)
+        .join(",")
+
+    return raw
+        .split(",")
+        .map((origin) => origin.trim().replace(/\/+$/, ""))
+        .filter(Boolean)
+}
+
 // Socket.IO initialize karein secure CORS config ke sath
 const io = new Server(server, {
     cors: {
         origin: (origin, callback) => {
-            if (!origin || /^(http|https):\/\/(localhost|127\.0\.0\.1):\d+$/.test(origin)) {
+            const normalized = origin ? origin.replace(/\/+$/, "") : ""
+            if (
+                !origin ||
+                /^(http|https):\/\/(localhost|127\.0\.0\.1):\d+$/.test(normalized) ||
+                getAllowedOrigins().includes(normalized)
+            ) {
                 return callback(null, true)
             }
             return callback(new Error("Not allowed by CORS"))
@@ -33,7 +49,11 @@ const io = new Server(server, {
 registerInterviewSocket(io)
 
 
-const port = process.env.PORT 
-server.listen(port, () => {
-    console.log(`Server is running on port ${port}`)
-})
+const port = process.env.PORT
+if (!process.env.VERCEL) {
+    server.listen(port, () => {
+        console.log(`Server is running on port ${port}`)
+    })
+}
+
+module.exports = app

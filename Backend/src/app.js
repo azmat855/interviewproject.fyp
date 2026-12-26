@@ -5,10 +5,26 @@ const cors = require("cors")
 
 const app = express()
 
+const getAllowedOrigins = () => {
+    const raw = [process.env.FRONTEND_URL, process.env.ALLOWED_ORIGINS]
+        .filter(Boolean)
+        .join(",")
+
+    return raw
+        .split(",")
+        .map((origin) => origin.trim().replace(/\/+$/, ""))
+        .filter(Boolean)
+}
+
 const isAllowedOrigin = (origin) => {
     if (!origin) return true
 
-    return /^(http|https):\/\/(localhost|127\.0\.0\.1):\d+$/.test(origin)
+    const normalized = origin.replace(/\/+$/, "")
+    if (/^(http|https):\/\/(localhost|127\.0\.0\.1):\d+$/.test(normalized)) {
+        return true
+    }
+
+    return getAllowedOrigins().includes(normalized)
 }
 
 app.use(express.json())
