@@ -5,7 +5,6 @@ const {
     randomInt,
     timingSafeEqual
 } = require("crypto")
-const { getAuth } = require("firebase-admin/auth")
 const firebaseAdminApp = require("../config/firebase.admin")
 const googleOtpChallengeModel = require("../models/googleOtpChallenge.model")
 const userModel = require("../models/user.model")
@@ -95,6 +94,7 @@ async function verifyGoogleIdentity(idToken) {
 
     let identity
     try {
+        const { getAuth } = await import("firebase-admin/auth")
         identity = await getAuth(firebaseAdminApp).verifyIdToken(idToken)
     } catch {
         throw new GoogleOtpError(401, "Invalid Firebase ID token.")
