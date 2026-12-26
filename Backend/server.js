@@ -49,7 +49,7 @@ const io = new Server(server, {
 registerInterviewSocket(io)
 
 
-const port = process.env.PORT
+const port = process.env.PORT || 5000
 if (!process.env.VERCEL) {
     server.listen(port, () => {
         console.log(`Server is running on port ${port}`)

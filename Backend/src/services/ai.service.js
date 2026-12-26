@@ -61,8 +61,12 @@ async function generateInterviewReport({ resume, selfDescription, jobDescription
 const fs = require("fs");
 
 
-// Auto-detect installed Google Chrome on Windows
+// Auto-detect Chromium/Chrome (env var for Docker/Linux, fallback paths for Windows)
 function getChromePath() {
+    if (process.env.PUPPETEER_EXECUTABLE_PATH) {
+        return process.env.PUPPETEER_EXECUTABLE_PATH;
+    }
+
     const possiblePaths = [
         "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
         "C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe",
