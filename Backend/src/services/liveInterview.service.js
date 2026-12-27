@@ -59,7 +59,7 @@ function getGeminiErrorMessage(error) {
 
 // Schemas for Question & Feedback
 const questionSchema = z.object({
-    question: z.string().min(10),
+    question: z.string().min(10).max(240),
     category: z.enum(["Technical", "Behavioral", "System Design", "Problem Solving"]).optional().default("Technical")
 })
 const questionJsonSchema = zodToJsonSchema(questionSchema, { target: "openApi3" })
@@ -143,7 +143,9 @@ class ProductionInterviewSession {
                 .join("\n") || "No previous questions."
 
             const recentHistory = this.transcriptHistory.slice(-10).join("\n")
-            const systemInstruction = "You are an interviewer conducting a realistic, role-specific technical interview. Ask ONE new question at a time in strict JSON format."
+            const systemInstruction = `You are a friendly technical interviewer conducting a realistic mock interview.
+Ask ONE short, clear, easy-to-understand question at a time in strict JSON format.
+Keep questions concise (1-2 sentences, under 30 words), use simple plain English, and focus on one practical concept or light scenario per question. Avoid multi-part questions or overly complex jargon.`
 
             let acceptedQuestion = null
 
@@ -161,7 +163,11 @@ Recent transcript history:
 ${recentHistory || "Interview started."}
 Candidate Resume Summary: ${this.reportData?.resume || "Provided in job description"}
 
-Generate ONE new interview question directly relevant to the job description. Focus on a completely different core concept or technical scenario from previous questions.`
+Question Guidelines:
+- Ask ONE new interview question directly relevant to the job description.
+- Keep it short and easy to follow (1-2 sentences, around 15-30 words).
+- If using a scenario, keep it simple, practical, and everyday—avoid multi-part questions or heavy jargon.
+- Focus on a completely different core concept from previous questions.`
 
                 const response = await ai.models.generateContent({
                     model: "gemini-3-flash-preview",

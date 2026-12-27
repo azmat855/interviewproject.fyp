@@ -82,12 +82,6 @@ export const useAuth = () => {
     useEffect(() => {
 
         const getAndSetUser = async () => {
-            if (!token) {
-                setUser(null)
-                setLoading(false)
-                return
-            }
-
             try {
                 const data = await getMe()
                 if (data?.user) {
