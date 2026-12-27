@@ -4,6 +4,7 @@ const cors = require("cors")
 
 
 const app = express()
+app.set("trust proxy", 1)
 
 const getAllowedOrigins = () => {
     const raw = [process.env.FRONTEND_URL, process.env.ALLOWED_ORIGINS]

@@ -11,13 +11,22 @@ const {
     cancelGoogleOtp
 } = require("../services/googleOtp.service")
 
-const googleOtpCookieOptions = () => ({
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-    path: "/api/auth"
-})
+const isProduction = () => process.env.NODE_ENV === "production"
 
+const baseCookieOptions = (path = "/") => {
+    const prod = isProduction()
+    return {
+        httpOnly: true,
+        secure: prod,
+        sameSite: prod ? "none" : "lax",
+        path
+    }
+}
+
+const authCookieOptions = () => baseCookieOptions("/")
+const googleOtpCookieOptions = () => baseCookieOptions("/api/auth")
+
+const clearAuthCookie = (res) => res.clearCookie("token", authCookieOptions())
 const clearGoogleOtpCookie = (res) => res.clearCookie("google_otp_pending", googleOtpCookieOptions())
 
 function handleGoogleOtpError(error, res) {
@@ -44,7 +53,7 @@ function issueUserSession(res, user) {
         { expiresIn: "1d" }
     )
 
-    res.cookie("token", token)
+    res.cookie("token", token, authCookieOptions())
     return res.status(200).json({
         message: "User logged in successfully.",
         user: { id: user._id, username: user.username, email: user.email }
@@ -98,7 +107,7 @@ async function registerUserController(req, res) {
         { expiresIn: "1d" }
     )
 
-    res.cookie("token", token)
+    res.cookie("token", token, authCookieOptions())
 
 
     res.status(201).json({
@@ -148,7 +157,7 @@ async function loginUserController(req, res) {
         { expiresIn: "1d" }
     )
 
-    res.cookie("token", token)
+    res.cookie("token", token, authCookieOptions())
     res.status(200).json({
         message: "User loggedIn successfully.",
         user: {
@@ -237,7 +246,7 @@ async function logoutUserController(req, res) {
         await tokenBlacklistModel.create({ token })
     }
 
-    res.clearCookie("token")
+    clearAuthCookie(res)
 
     res.status(200).json({
         message: "User logged out successfully"
@@ -257,7 +266,7 @@ async function getMeController(req, res) {
     const user = await userModel.findById(req.user.id)
 
     if (!user) {
-        res.clearCookie("token")
+        clearAuthCookie(res)
         return res.status(200).json({ message: "No active session.", user: null })
     }
 
